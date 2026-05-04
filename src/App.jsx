@@ -1,11 +1,7 @@
 import './App.css'
 
-function ToDo(){
-  return <ul>
-      <li>Mise à jour du cours REACT v19</li>
-      <li>Direction Artitisque RabbitKnight</li>
-      <li>Préparation scénario jeu de rôle Cyberpunk</li>
-  </ul>
+function ToDo({todo,date}){
+  return <li>{todo} - {date}</li>
 }
 
 function App() {
@@ -15,7 +11,11 @@ function App() {
     <>
       <h1>My Todo List</h1>
       <h2>{DATE.toLocaleString()}</h2>
-      <ToDo />
+      <ul>
+        <ToDo todo={"Mettre à jour le cours REACT v19"} date={"01-06-2026"}/>
+        <ToDo todo={"Trouver une Alteernance pour le DEV CDA"} date={"01-07-2026"}/>
+        <ToDo todo={"Conquérir le Monde"} date={"01-01-2027"}/>
+      </ul>
     </>
   )
 }
