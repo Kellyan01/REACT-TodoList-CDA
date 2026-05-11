@@ -3,20 +3,34 @@ import './App.css'
 const TODOS = [
   {
     todo :"Mettre à jour le cours REACT v19",
-    date :"01-06-2026"
+    date :"01-06-2026",
+    checked : true
   },
    {
-    todo :"Trouver une Alteernance pour le DEV CDA",
-    date :"01-07-2026"
+    todo :"Trouver une Alternance pour le DEV CDA",
+    date :"01-07-2026",
+    checked : true
   },
    {
     todo :"Conquérir le Monde",
-    date :"01-01-2027"
+    date :"01-01-2027",
+    checked : false
   }
 ]
 
-function ToDo({todo,date}){
-  return <li>{todo} - {date}</li>
+function ToDo({todo}){
+  if(todo.checked){
+    return <li className='green'><input type='checkbox' defaultChecked/>{todo.todo} - {todo.date}</li>
+  }
+  return <li className='orange'>{todo.todo} - {todo.date}</li>
+}
+
+function ToDoTernaire({todo}){
+  return todo.checked ? <li className='green'><input type='checkbox' defaultChecked/>{todo.todo} - {todo.date}</li> :  <li className='orange'>{todo.todo} - {todo.date}</li>;
+}
+
+function ToDoAnd({todo}){
+  return <li>{todo.checked && <input type='checkbox' defaultChecked/>}{todo.todo} - {todo.date}</li>
 }
 
 function App() {
@@ -31,7 +45,7 @@ function App() {
       <h2>{DATE.toLocaleString()}</h2>
       <ul>
         {TODOS.map((todo,index)=>{
-          return <ToDo todo={todo.todo} date={todo.date} key={index}/>
+          return <ToDo todo={todo} key={index}/>
         })}
       </ul>
     </>
