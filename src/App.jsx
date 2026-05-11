@@ -1,4 +1,5 @@
 import './App.css'
+import Form from './Form.jsx'
 
 const TODOS = [
   {
@@ -19,10 +20,13 @@ const TODOS = [
 ]
 
 function ToDo({todo}){
-  if(todo.checked){
-    return <li className='green'><input type='checkbox' defaultChecked/>{todo.todo} - {todo.date}</li>
+  function handleClick(){
+    alert(todo.todo)
   }
-  return <li className='orange'>{todo.todo} - {todo.date}</li>
+  if(todo.checked){
+    return <li className='green' onClick={handleClick}><input type='checkbox' defaultChecked/>{todo.todo} - {todo.date}</li>
+  }
+  return <li className='orange' onClick={() => handleClick()}>{todo.todo} - {todo.date}</li>
 }
 
 function ToDoTernaire({todo}){
@@ -39,6 +43,12 @@ function App() {
     return <ToDo todo={todo.todo} date={todo.date} key={index}/>
   })
 
+  function handleSubmit(event){
+    event.preventDefault();
+    const INPUTS = document.querySelectorAll("input[type=text]")
+    INPUTS.forEach(element => console.log(element.value))
+  }
+
   return (
     <>
       <h1>My Todo List</h1>
@@ -48,6 +58,7 @@ function App() {
           return <ToDo todo={todo} key={index}/>
         })}
       </ul>
+      <Form onSubmit={event => handleSubmit(event)}/>
     </>
   )
 }
